@@ -33,9 +33,9 @@ Nền tảng giao dịch bất động sản full-stack: tìm kiếm/đăng tin,
 |---|---|
 | Frontend | React 19, TypeScript, Vite, React Router, Bootstrap 5 |
 | Backend | Java 17, Spring Boot 4, Spring Security, JWT, JPA/Hibernate |
-| Database | MySQL 8 |
+| Database | MySQL 8 / TiDB Cloud Starter (MySQL-compatible) |
 | Thanh toán | VNPay sandbox |
-| Deploy | Vercel (frontend), Render/Railway (backend), MySQL cloud |
+| Deploy | Vercel (frontend), Render (backend), TiDB Cloud/Railway (database) |
 
 ---
 
@@ -47,7 +47,7 @@ React SPA (Vercel)
         ▼
 Spring Boot REST API (Render)
         │
-        ├── MySQL (Aiven/Railway)
+        ├── TiDB Cloud / MySQL (Aiven/Railway)
         └── Uploads (persistent disk / Cloudinary)
 ```
 

@@ -35,43 +35,95 @@ cd ../real-estate-backend && ./mvnw -B -DskipTests package
 
 ---
 
-## 2. Tạo database MySQL
+## 2. Tạo database MySQL-compatible (TiDB Cloud Starter)
 
-Ví dụ với Aiven:
+TiDB Cloud Starter miễn phí 5 GiB, không cần thẻ, có endpoint public và tương thích giao thức MySQL. Phù hợp cho demo CV.
 
-1. Tạo service MySQL 8 (plan Free).
-2. Lấy `host`, `port`, `user`, `password`, database (Aiven thường là `defaultdb`).
-3. Export database **hiện tại** từ máy local:
+### 2.1. Tạo cluster
+
+1. Vào https://tidbcloud.com/ → đăng nhập.
+2. **Create Cluster** → chọn **Starter** (Serverless).
+3. Region: **Singapore** (gần Việt Nam).
+4. Tạo cluster, chờ trạng thái **Available**.
+
+### 2.2. Lấy thông tin kết nối
+
+Mở cluster → **Connect** → chọn **MySQL CLI** hoặc **General**.
+
+Ghi lại:
+
+```text
+Host: gateway01.<region>.prod.aws.tidbcloud.com
+Port: 4000
+User: <prefix>.root
+Password: ...
+Database: home_24h (tự tạo)
+```
+
+### 2.3. Tạo database
+
+```bash
+mysql -h HOST -P 4000 -u USER -p \
+  --ssl-mode=REQUIRED \
+  -e "CREATE DATABASE IF NOT EXISTS home_24h CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+### 2.4. Export database hiện tại
 
 ```bash
 mysqldump -h 127.0.0.1 -P 3309 -u root -p \
   --single-transaction --quick --no-tablespaces \
+  --skip-add-locks \
   --default-character-set=utf8mb4 \
   home_24h > home_24h_current.sql
 ```
 
-4. Import lên cloud:
+Tạo bản tương thích TiDB (đổi collation MySQL 8 → `utf8mb4_unicode_ci`):
 
 ```bash
-mysql -h HOST -P PORT -u USER -p \
-  --default-character-set=utf8mb4 \
-  --ssl-mode=REQUIRED \
-  DB_NAME < home_24h_current.sql
+sed -e 's/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g' \
+    -e '/^LOCK TABLES /d' \
+    -e '/^UNLOCK TABLES;/d' \
+    -e '/DISABLE KEYS/d' \
+    -e '/ENABLE KEYS/d' \
+    home_24h_current.sql > home_24h_tidb.sql
+```
 
-mysql -h HOST -P PORT -u USER -p \
+### 2.5. Import lên TiDB
+
+```bash
+mysql -h HOST -P 4000 -u USER -p \
   --ssl-mode=REQUIRED \
-  DB_NAME < database/search_collation.sql
+  --default-character-set=utf8mb4 \
+  home_24h < home_24h_tidb.sql
+
+mysql -h HOST -P 4000 -u USER -p \
+  --ssl-mode=REQUIRED \
+  home_24h < database/search_collation_tidb.sql
+```
+
+Kiểm tra:
+
+```bash
+mysql -h HOST -P 4000 -u USER -p --ssl-mode=REQUIRED home_24h \
+  -e "SHOW TABLES; SELECT COUNT(*) AS so_tin FROM realestate;"
+```
+
+Ghi lại `DB_URL`:
+
+```text
+jdbc:mysql://HOST:4000/home_24h?sslMode=REQUIRED&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
 ```
 
 > Không dùng file `home_24h.sql` cũ trong repo: file đó là dump 2022, thiếu các bảng mới như `wallets`, `notifications`, `vip_packages` và các cột `approval_status`, `is_deleted`.
-
-Ghi lại `DB_URL` dạng:
-
-```
-jdbc:mysql://HOST:PORT/DB_NAME?useSSL=true&requireSSL=true&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
-```
-
+>
 > File dump chứa dữ liệu khách hàng, không commit lên GitHub.
+
+### Phương án thay thế
+
+- **Railway MySQL**: MySQL thật, free plan dùng $5 credit/tháng, dễ nhất nếu cần tương thích MySQL 100%.
+- **Aiven**: MySQL đã bỏ free tier từ 06/11/2026; chỉ còn Developer $5/tháng.
+
 
 ---
 
