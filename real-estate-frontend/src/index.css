@@ -1,0 +1,235 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+.search-panel {
+  color: #212529;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+.property-image,
+.property-image-placeholder {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.property-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f3f5;
+  color: #6c757d;
+}
+
+
+/* ===== Responsive chung cho toàn bộ website ===== */
+
+/* Đảm bảo padding không làm phần tử rộng hơn màn hình */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Tránh nội dung con làm tràn chiều ngang */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Form và các phần tử nhập liệu không vượt quá khung chứa */
+input,
+select,
+textarea,
+.form-control,
+.form-select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/*
+ * Dropdown tự render cho các danh sách dài (tỉnh/huyện/xã/đường...).
+ * Menu luôn nằm trong chiều rộng của ô chọn nên không tràn màn hình.
+ */
+.searchable-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.searchable-select-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  background-color: #fff;
+}
+
+.searchable-select-trigger:disabled {
+  cursor: not-allowed;
+  background-color: #e9ecef;
+}
+
+.searchable-select-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchable-select-caret {
+  flex: 0 0 auto;
+}
+
+.searchable-select-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 2500;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+}
+
+.searchable-select-options {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.searchable-select-option {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  overflow-wrap: anywhere;
+  color: #212529;
+  text-align: left;
+  white-space: normal;
+  background: transparent;
+  border: 0;
+  font-size: 0.95rem;
+}
+
+.searchable-select-option:hover,
+.searchable-select-option:focus {
+  background: #e9f7f1;
+}
+
+.searchable-select-option.is-selected {
+  background: #d1e7dd;
+  font-weight: 600;
+}
+
+/* Các cột Bootstrap được phép co lại */
+.container,
+.container-fluid,
+.row,
+[class^="col-"],
+[class*=" col-"] {
+  min-width: 0;
+}
+
+/*
+ * Khoảng 1200-1280px header vừa đủ chỗ cho menu ngang.
+ * Giảm padding ngang của các mục để header không bị tràn.
+ */
+@media (min-width: 1200px) and (max-width: 1279.98px) {
+  .navbar .navbar-nav > .nav-item > .nav-link {
+    padding-right: 0.25rem !important;
+    padding-left: 0.25rem !important;
+  }
+}
+
+/* Trên điện thoại, form và bộ lọc dùng khoảng cách gọn hơn */
+@media (max-width: 575.98px) {
+  main.container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .card-body {
+    padding: 16px !important;
+  }
+
+  .form-control,
+  .form-select {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .property-image,
+  .property-image-placeholder {
+    height: 200px;
+  }
+}
+
+/* Trang đăng tin: căn giữa và giới hạn chiều rộng */
+.property-create-page {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.property-create-content {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+}
+
+.property-create-page form,
+.property-create-page .card-body,
+.property-create-page .row>* {
+  min-width: 0;
+}
+
+.property-create-page .form-control,
+.property-create-page .form-select {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .property-create-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .property-create-page .card-body {
+    padding: 16px !important;
+  }
+}

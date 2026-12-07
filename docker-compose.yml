@@ -1,0 +1,16 @@
+
+services:
+  real-estate-mysql:
+    image: mysql:8.0
+    container_name: real-estate-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: home_24h
+    ports:
+      - "3309:3306"
+    volumes:
+      - real-estate-mysql-data:/var/lib/mysql
+
+volumes:
+  real-estate-mysql-data:

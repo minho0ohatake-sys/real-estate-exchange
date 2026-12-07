@@ -1,0 +1,567 @@
+.admin-module-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: #e7f5ed;
+    color: #16875b;
+    font-size: 27px;
+}
+
+.admin-module-icon i {
+    line-height: 1;
+}
+
+.admin-layout .card {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-layout .card:hover {
+    box-shadow: 0 8px 24px rgb(0 0 0 / 8%) !important;
+}
+
+
+/* Khung tổng thể */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f3f5f8;
+    color: #263238;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-layout *,
+.admin-layout *::before,
+.admin-layout *::after {
+    box-sizing: border-box;
+}
+
+/* Thanh menu bên trái */
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    display: flex;
+    width: 255px;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #20262b;
+    color: #e0e5e9;
+}
+
+.admin-brand {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    border-bottom: 1px solid #353c42;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-brand-logo {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 8px;
+    background: #16875b;
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 17px;
+    border-bottom: 1px solid #353c42;
+}
+
+.admin-user-avatar {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background: #16875b;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.admin-user-name {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-user-role {
+    margin-top: 4px;
+    color: #aeb8c0;
+    font-size: 12px;
+}
+
+.admin-menu-title {
+    padding: 23px 18px 10px;
+    color: #96a1aa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+    padding: 0 9px;
+}
+
+.admin-nav-link {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    margin: 2px 9px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #d0d7dc;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-nav-link>i {
+    width: 20px;
+    flex-shrink: 0;
+    font-size: 17px;
+    text-align: center;
+}
+
+.admin-nav-link:hover {
+    background: #30383e;
+    color: #ffffff;
+}
+
+.admin-nav-link.active {
+    background: #16875b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.admin-sidebar-footer {
+    margin-top: auto;
+    padding: 19px 17px;
+    border-top: 1px solid #353c42;
+    color: #d0d7dc;
+    font-size: 12px;
+}
+
+.admin-sidebar-footer span {
+    display: block;
+    margin-top: 6px;
+    color: #96a1aa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Nội dung bên phải */
+.admin-main {
+    display: flex;
+    width: calc(100% - 255px);
+    min-height: 100vh;
+    flex-direction: column;
+    margin-left: 255px;
+}
+
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    background: #16875b;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 8%);
+}
+
+.admin-header-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.admin-header-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.admin-header-subtitle {
+    margin-top: 5px;
+    color: #e0f2e8;
+    font-size: 12px;
+}
+
+.admin-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-header-button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-header-button:hover {
+    background: rgb(255 255 255 / 12%);
+    color: #ffffff;
+}
+
+.admin-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.admin-menu-toggle:hover {
+    background: rgb(255 255 255 / 15%);
+}
+
+.admin-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+.admin-footer {
+    padding: 17px 24px;
+    border-top: 1px solid #e1e6ea;
+    background: #ffffff;
+    color: #7b8790;
+    font-size: 12px;
+}
+
+.admin-sidebar-backdrop {
+    display: none;
+}
+
+/* Tablet và điện thoại */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .admin-sidebar.admin-sidebar-open {
+        transform: translateX(0);
+    }
+
+    .admin-sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1030;
+        display: block;
+        border: 0;
+        background: rgb(0 0 0 / 45%);
+    }
+
+    .admin-main {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .admin-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .admin-header {
+        padding: 12px 14px;
+    }
+
+    .admin-content {
+        padding: 20px 14px;
+    }
+
+    .admin-header-title {
+        font-size: 14px;
+    }
+
+    .admin-header-subtitle {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header-actions {
+        gap: 5px;
+    }
+
+    .admin-header-button {
+        min-height: 36px;
+        padding: 8px;
+    }
+
+    .admin-header-button span {
+        display: none;
+    }
+
+    .admin-header-button i {
+        font-size: 17px;
+    }
+
+    .admin-content {
+        padding: 16px 10px;
+    }
+}
+
+/* Sidebar thu gọn theo phong cách AdminLTE */
+.admin-sidebar {
+    width: 255px;
+    transition: width 0.25s ease, transform 0.25s ease;
+}
+
+.admin-main {
+    transition: width 0.25s ease, margin-left 0.25s ease;
+}
+
+.admin-layout-collapsed .admin-sidebar {
+    width: 76px;
+}
+
+.admin-main-collapsed {
+    width: calc(100% - 76px);
+    margin-left: 76px;
+}
+
+.admin-layout-collapsed .admin-brand {
+    justify-content: center;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.admin-layout-collapsed .admin-user {
+    justify-content: center;
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.admin-layout-collapsed .admin-navigation {
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
+.admin-layout-collapsed .admin-nav-link {
+    justify-content: center;
+    gap: 0;
+    margin-right: 3px;
+    margin-left: 3px;
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
+.admin-layout-collapsed .admin-sidebar-text {
+    display: none;
+}
+
+.admin-layout-collapsed .admin-menu-title {
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Điện thoại: Sidebar trượt vào và không chiếm chỗ nội dung */
+@media (max-width: 768px) {
+    .admin-layout .admin-sidebar {
+        width: 255px;
+        transform: translateX(-100%);
+    }
+
+    .admin-layout .admin-sidebar.admin-sidebar-open {
+        width: 255px;
+        transform: translateX(0);
+    }
+
+    .admin-layout .admin-sidebar.admin-sidebar-open .admin-sidebar-text {
+        display: initial;
+    }
+
+    .admin-layout .admin-sidebar.admin-sidebar-open .admin-brand,
+    .admin-layout .admin-sidebar.admin-sidebar-open .admin-user {
+        justify-content: flex-start;
+    }
+
+    .admin-layout .admin-sidebar.admin-sidebar-open .admin-nav-link {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .admin-main,
+    .admin-main-collapsed {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* Modal sửa bất động sản */
+.admin-layout .modal-dialog.admin-edit-dialog {
+    width: calc(100% - 32px);
+    max-width: 900px;
+    margin: 16px auto;
+    transform: none !important;
+}
+
+/* Khung modal giới hạn trong chiều cao màn hình */
+.admin-layout .admin-edit-dialog .modal-content {
+    height: calc(100vh - 32px);
+    max-height: calc(100vh - 32px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Form chiếm toàn bộ chiều cao còn lại */
+.admin-layout .admin-edit-dialog form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Tiêu đề luôn hiển thị */
+.admin-layout .admin-edit-dialog .modal-header {
+    flex: 0 0 auto;
+    background: #fff;
+    z-index: 2;
+}
+
+/* Chỉ phần nội dung được cuộn */
+.admin-layout .admin-edit-dialog .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* Các nút luôn hiển thị ở cuối */
+.admin-layout .admin-edit-dialog .modal-footer {
+    flex: 0 0 auto;
+    position: relative !important;
+    bottom: auto;
+    z-index: 2;
+    background: #fff;
+    border-top: 1px solid #dee2e6;
+}
+
+@media (max-width: 576px) {
+    .admin-layout .modal-dialog.admin-edit-dialog {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+    }
+
+    .admin-layout .admin-edit-dialog .modal-content {
+        height: calc(100vh - 16px);
+        max-height: calc(100vh - 16px);
+    }
+}
+
+/* Nút thùng rác trên Admin Header */
+.admin-trash-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.admin-trash-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #dc3545;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Bảng quản lý dự án: gọn, dễ đọc và cuộn ngang */
+.project-table {
+    table-layout: auto;
+    white-space: nowrap;
+}
+
+.project-table th,
+.project-table td {
+    padding: 6px 8px;
+    vertical-align: middle;
+}
+
+.project-table th {
+    font-size: 12px;
+    white-space: normal;
+    min-width: 65px;
+}
+
+.project-table td {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/*
+ * Cột thao tác chứa 3 nút Xem/Sửa/Xóa.
+ * Không giới hạn max-width và không cắt nội dung để nút Xóa không bị che.
+ */
+.project-table th:first-child,
+.project-table td.project-actions-cell {
+    min-width: 230px;
+    max-width: none;
+    overflow: visible;
+    white-space: nowrap;
+}
+
+.project-table .project-address {
+    min-width: 180px;
+    max-width: 220px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

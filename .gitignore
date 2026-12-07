@@ -1,0 +1,23 @@
+# Biến môi trường chứa secret, không commit
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Build / dependency
+node_modules/
+dist/
+target/
+
+# File tạm / hệ điều hành
+.DS_Store
+*.log
+*.local
+
+# Ảnh người dùng upload khi chạy local (không đưa lên repo)
+real-estate-backend/uploads/*
+
+# Dữ liệu/dump không đưa lên GitHub public
+/home_24h.sql
+/slides/
+/filtercheck.js
