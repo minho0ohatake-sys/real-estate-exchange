@@ -18,6 +18,9 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
+# Ảnh demo có sẵn trong repo (Render là filesystem tạm, upload mới sẽ mất khi redeploy)
+COPY uploads ./uploads
+
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

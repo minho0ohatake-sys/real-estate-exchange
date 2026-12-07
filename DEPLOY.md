@@ -39,20 +39,39 @@ cd ../real-estate-backend && ./mvnw -B -DskipTests package
 
 Ví dụ với Aiven:
 
-1. Tạo service MySQL 8.
-2. Lấy `host`, `port`, `user`, `password`, `database`.
-3. Import dữ liệu:
+1. Tạo service MySQL 8 (plan Free).
+2. Lấy `host`, `port`, `user`, `password`, database (Aiven thường là `defaultdb`).
+3. Export database **hiện tại** từ máy local:
 
 ```bash
-mysql -h HOST -P PORT -u USER -p DB_NAME --default-character-set=utf8mb4 < home_24h.sql
-mysql -h HOST -P PORT -u USER -p DB_NAME < database/search_collation.sql
+mysqldump -h 127.0.0.1 -P 3309 -u root -p \
+  --single-transaction --quick --no-tablespaces \
+  --default-character-set=utf8mb4 \
+  home_24h > home_24h_current.sql
 ```
+
+4. Import lên cloud:
+
+```bash
+mysql -h HOST -P PORT -u USER -p \
+  --default-character-set=utf8mb4 \
+  --ssl-mode=REQUIRED \
+  DB_NAME < home_24h_current.sql
+
+mysql -h HOST -P PORT -u USER -p \
+  --ssl-mode=REQUIRED \
+  DB_NAME < database/search_collation.sql
+```
+
+> Không dùng file `home_24h.sql` cũ trong repo: file đó là dump 2022, thiếu các bảng mới như `wallets`, `notifications`, `vip_packages` và các cột `approval_status`, `is_deleted`.
 
 Ghi lại `DB_URL` dạng:
 
 ```
-jdbc:mysql://HOST:PORT/DB_NAME?useSSL=true&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
+jdbc:mysql://HOST:PORT/DB_NAME?useSSL=true&requireSSL=true&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
 ```
+
+> File dump chứa dữ liệu khách hàng, không commit lên GitHub.
 
 ---
 
