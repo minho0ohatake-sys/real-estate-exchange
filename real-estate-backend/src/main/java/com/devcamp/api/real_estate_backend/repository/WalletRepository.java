@@ -6,20 +6,20 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.devcamp.api.real_estate_backend.model.Wallet;
 
-import jakarta.persistence.LockModeType;
-
 // Truy vấn dữ liệu ví.
 public interface WalletRepository extends JpaRepository<Wallet, Integer> {
 
-    // Khóa ví trong transaction để tránh cập nhật số dư đồng thời.
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT w FROM Wallet w WHERE w.employeeId = :employeeId")
+    // Native query: tránh "FOR UPDATE OF <alias>" mà MySQL/TiDB không hỗ trợ.
+    @Query(value = """
+            SELECT * FROM wallets
+            WHERE employee_id = :employeeId
+            FOR UPDATE
+            """, nativeQuery = true)
     Optional<Wallet> findForUpdate(@Param("employeeId") Integer employeeId);
 
     @Query(value = """
