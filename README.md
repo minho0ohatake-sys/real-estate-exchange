@@ -2,9 +2,11 @@
 
 Nền tảng giao dịch bất động sản full-stack: tìm kiếm/đăng tin, quản lý dự án, ví điện tử, gói VIP và khu vực quản trị.
 
-> **Live demo:** https://your-app.vercel.app  
-> **Backend API:** https://your-backend.onrender.com  
+> **Live demo:** https://real-estate-exchange-two.vercel.app  
+> **Backend API:** https://real-estate-api-4r8u.onrender.com  
 > **Tài khoản demo:** xem mục [Tài khoản demo](#tài-khoản-demo)
+>
+> Backend chạy trên Render Free nên có thể sleep; request đầu tiên có thể chậm ~50 giây.
 
 ---
 
@@ -48,8 +50,18 @@ React SPA (Vercel)
 Spring Boot REST API (Render)
         │
         ├── TiDB Cloud / MySQL (Aiven/Railway)
-        └── Uploads (persistent disk / Cloudinary)
+        └── Uploads (ảnh demo bundled trong Docker image)
 ```
+
+---
+
+## Ảnh demo
+
+| Trang chủ | Danh sách bất động sản |
+|---|---|
+| ![Trang chủ](docs/screenshots/home.png) | ![Danh sách bất động sản](docs/screenshots/properties.png) |
+
+![Quản trị bất động sản](docs/screenshots/admin.png)
 
 ---
 
